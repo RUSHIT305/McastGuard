@@ -1,0 +1,40 @@
+name: McastGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Run CLI demo (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\build\Release\mcastguard_demo.exe
+
+      - name: Run CLI demo (Linux)
+        if: runner.os == 'Linux'
+        run: ./build/mcastguard_demo

@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 
 project(McastGuard VERSION 0.1.0 LANGUAGES CXX)
 
@@ -21,6 +21,15 @@ add_executable(mcastguard_tests
 )
 
 target_link_libraries(mcastguard_tests
+    PRIVATE
+        mcastguard
+)
+
+add_executable(mcastguard_demo
+    src/demo.cpp
+)
+
+target_link_libraries(mcastguard_demo
     PRIVATE
         mcastguard
 )
